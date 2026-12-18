@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Book About You & Me ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --paper: #fffaf1;
+    --ink: #51413e;
+    --rose: #c77f86;
+    --deep: #8d5961;
+    --line: #eadbd0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 15%, #fff7f2, transparent 35%),
+    linear-gradient(135deg, #f4e4df, #e9d9d1);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 14px;
+}
+
+.scene {
+    width: min(100%, 900px);
+    text-align: center;
+}
+
+.kicker {
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #956b6d;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font: 600 clamp(27px, 5vw, 42px) 'Playfair Display', serif;
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    color: #876f69;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.book-wrap {
+    perspective: 1800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 510px;
+}
+
+.book {
+    position: relative;
+    width: min(760px, 94vw);
+    height: min(500px, 65vw);
+    min-height: 440px;
+    max-height: 500px;
+    filter: drop-shadow(0 18px 22px #76554b30);
+}
+
+.book:before {
+    content: "";
+    position: absolute;
+    inset: 7px 50% 7px 0;
+    background: #ead9c9;
+    border-radius: 10px 0 0 10px;
+    box-shadow: inset -8px 0 12px #a78b7620;
+}
+
+.book:after {
+    content: "";
+    position: absolute;
+    inset: 7px 0 7px 50%;
+    background: #ead9c9;
+    border-radius: 0 10px 10px 0;
+    box-shadow: inset 8px 0 12px #a78b7620;
+}
+
+.spread {
+    position: absolute;
+    inset: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    z-index: 2;
+    overflow: visible;
+    border-radius: 5px;
+    perspective: 1800px;
+}
+
+.page {
+    position: relative;
+    background: var(--paper);
+    padding: clamp(20px, 4vw, 42px);
+    text-align: left;
+    overflow: hidden;
+    box-shadow: inset 0 0 18px #a47b5c12;
+}
+
+.page.left {
+    border-right: 1px solid #e5d6c9;
+    background: linear-gradient(90deg, #fffaf1, #fffdf8);
+}
+
+.page.right {
+    background: linear-gradient(90deg, #fffdf8, #fffaf1);
+}
+.page.blank {
+    background: linear-gradient(90deg, #f4eadc, #fffaf1);
+}
+.book:before, .book:after {
+    z-index: 0;
+}
+.spread:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 10px;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(90deg, #8e6d5b22, #fffaf155 48%, #8e6d5b25);
+}
+
+.page:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        #d8c7b833 32px
+    );
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-no {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font: 16px 'Caveat', cursive;
+    color: #b69b8e;
+    z-index: 2;
+}
+
+.page h2 {
+    font: 600 clamp(23px, 3vw, 32px) 'Playfair Display', serif;
+    color: var(--deep);
+    margin: 0 0 14px;
+}
+
+.page p {
+    font: clamp(17px, 2.1vw, 21px)/1.45 'Caveat', cursive;
+    margin: 0 0 12px;
+    color: #65504c;
+}
+
+.eyebrow {
+    font: 600 11px 'DM Sans', sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #b27b7c;
+    margin-bottom: 12px;
+}
+
+.big-heart {
+    font-size: 50px;
+    color: #c77f86;
+    text-align: center;
+    margin: 8px;
+}
+
+.sticker {
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    font-size: 26px;
+    transform: rotate(12deg);
+}
+
+.photo-box {
+    width: 100%;
+    height: 184px;
+    min-height: 184px;
+    flex: 0 0 184px;
+    box-sizing: border-box;
+    padding: 6px;
+    margin: auto 0 4px;
+    overflow: hidden;
+    border: 1px dashed #c99fa0;
+    border-radius: 9px;
+    background: #f9eee9;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+.diary-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 5px;
+}
+.page-content:has(.photo-box) {
+    justify-content: flex-start;
+}
+.page-content:has(.photo-box) > .photo-box {
+    margin-top: auto;
+}
+.cover {
+    background: linear-gradient(145deg, #b8757d, #895760) !important;
+    color: #fff !important;
+    text-align: center !important;
+}
+
+.cover h2, .cover p, .cover .eyebrow {
+    color: #fff !important;
+}
+
+.cover .page-content {
+    align-items: center;
+}
+
+.cover .cover-title {
+    font: 600 clamp(30px, 5vw, 48px) 'Playfair Display', serif;
+    line-height: 1.15;
+    max-width: 290px;
+}
+
+.cover .cover-sub {
+    font: 22px 'Caveat', cursive;
+    margin-top: 18px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+button {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    background: #98636b;
+    color: white;
+    font: 500 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 12px #89576025;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.counter {
+    font-size: 13px;
+    color: #876f69;
+    min-width: 95px;
+}
+
+.hint {
+    font: 18px 'Caveat', cursive;
+    color: #906d6b;
+    margin-top: 12px;
+}
+
+
+/* A single physical leaf turns around the centre spine. */
+.spread {
+    transform-style: preserve-3d;
+    isolation: isolate;
+}
+.flip-sheet {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 20;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    pointer-events: none;
+    will-change: transform;
+    overflow: visible;
+}
+.flip-sheet.next {
+    left: 50%;
+    transform-origin: left center;
+    animation: flipForward 1.25s cubic-bezier(.645,.045,.355,1) forwards;
+}
+.flip-sheet.prev {
+    left: 0;
+    transform-origin: right center;
+    animation: flipBackward 1.25s cubic-bezier(.645,.045,.355,1) forwards;
+}
+.flip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    background: var(--paper);
+}
+.flip-face.front { transform: rotateY(0deg) translateZ(.5px); z-index: 2; }
+.flip-face.back { transform: rotateY(180deg) translateZ(.5px); z-index: 1; }
+.flip-face .page {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    box-shadow: none;
+}
+.flip-face.front:after,
+.flip-face.back:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+.flip-sheet.next .flip-face.front:after {
+    background: linear-gradient(90deg, #34251f00 55%, #34251f42 100%);
+    animation: pageShade 1.25s ease-in-out forwards;
+}
+.flip-sheet.next .flip-face.back:after {
+    background: linear-gradient(90deg, #34251f30, #34251f00 45%);
+    animation: pageShadeBack 1.25s ease-in-out forwards;
+}
+.flip-sheet.prev .flip-face.front:after {
+    background: linear-gradient(270deg, #34251f00 55%, #34251f42 100%);
+    animation: pageShade 1.25s ease-in-out forwards;
+}
+.flip-sheet.prev .flip-face.back:after {
+    background: linear-gradient(270deg, #34251f30, #34251f00 45%);
+    animation: pageShadeBack 1.25s ease-in-out forwards;
+}
+@keyframes flipForward {
+    0%   { transform: rotateY(0deg); }
+    18%  { transform: rotateY(-22deg); }
+    55%  { transform: rotateY(-112deg); }
+    82%  { transform: rotateY(-158deg); }
+    100% { transform: rotateY(-180deg); }
+}
+@keyframes flipBackward {
+    0%   { transform: rotateY(0deg); }
+    18%  { transform: rotateY(22deg); }
+    55%  { transform: rotateY(112deg); }
+    82%  { transform: rotateY(158deg); }
+    100% { transform: rotateY(180deg); }
+}
+@keyframes pageShade {
+    0%, 12% { opacity: 0; }
+    50% { opacity: .8; }
+    100% { opacity: .08; }
+}
+@keyframes pageShadeBack {
+    0%, 35% { opacity: 0; }
+    68% { opacity: .28; }
+    100% { opacity: 0; }
+}
+
+/* Both photos share one fixed frame, so their edges line up exactly. */
+.photo-box {
+    width: 100%;
+    height: 184px;
+    min-height: 184px;
+    padding: 6px;
+    margin: 10px 0 8px;
+    overflow: hidden;
+    border: 1px dashed #c99fa0;
+    border-radius: 9px;
+    background: #f9eee9;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+.diary-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+@media(max-width:600px) {
+    .book-wrap { min-height: 480px; }
+    .book { height: 460px; min-height: 460px; }
+    .page { padding: 18px 14px; }
+    .page p { font-size: 17px; }
+    .page h2 { font-size: 22px; }
+    .photo-box { height: 150px; min-height: 150px; }
+    .controls { gap: 8px; }
+    button { padding: 11px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+
+    <div class="kicker">a tiny birthday surprise</div>
+
+    <h1>A Little Book About You & Me</h1>
+
+    <div class="subtitle">Made with all my love, just for you ♡</div>
+
+    <div class="book-wrap">
+        <div class="book">
+            <div class="spread" id="spread">
+                <section class="page left" id="left"></section>
+                <section class="page right" id="right"></section>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prev" type="button">← Previous</button>
+        <span class="counter" id="counter">Cover · 1 / 12</span>
+        <button id="next" type="button">Next →</button>
+    </div>
+
+    <div class="hint">Turn the pages to read your little birthday diary ✿</div>
+
+</main>
+
+<script>
+
+const pages = [
+
+    {
+        type: 'cover',
+        eyebrow: 'for my favourite person',
+        title: 'A Little Book About You & Me <br>🦦',
+        sub: 'A birthday diary • made with love ♡',
+        decoration: '✿'
+    },
+
+    {
+        eyebrow: 'chapter one',
+        title: 'Today is all about you',
+        text: 'Happy birthday, Otter! I hope today reminds you how special you are to me, I love u so dearly more than i will ever be able to express i do get annoyed with your arre baby sometime, but believe me its my favourate phase now.',
+        decoration: '🎂'
+    },
+
+    {
+        eyebrow: 'a little confession',
+        title: 'My favourite hello',
+        text: 'This year has been a complete mess for me but somehow in the big wide world u i found u, a ray of sunshine in the darkness of my life, u have given me one of the best memories ever for which I am really grateful.',
+        decoration: '♡'
+    },
+
+    {
+        eyebrow: 'the little things',
+        title: 'Things I adore about you',
+        text: 'Your smile. Your laugh. The way you talk about things you love even if it is a 1 hour yap about the best paan. Your random thoughts. The tiny things you probably do not even notice, but I do and your marathi accent(i find it realy cute btw) <br>Ps:everything about u is cute.',
+        decoration: '✧'
+    },
+
+    {
+        eyebrow: 'our memories',
+        title: 'A page for our moments',
+        text: 'Dumb conversation,drunk night,every laugh shared,every ordinary day,moment spent in corner of the library or the stolen kisses special memories.',
+        photo: 'WhatsApp Image 2026-12-15 at 11.35.09 AM.jpeg',
+        decoration: '📷'
+    },
+
+    {
+        eyebrow: 'if i could bottle it',
+        title: 'A feeling I want to keep',
+        text: 'It is the comfort of talking to you, the excitement of seeing your name pop up, how your lips feel on mine and the comfort i feel in your arms how i cannot express how much i want those moments to be frozen in time.',
+        decoration: '☁'
+    },
+
+    {
+        eyebrow: 'tiny list',
+        title: 'Reasons you make me smile',
+        text: '1. You still give me butterflies even after 3 months i might have a serious crush on u.<br>2. You make me laugh without trying.<br>3. You are just being u.<br>4. Every plan we make can never fail cause it has u in it.',
+        decoration: '♡'
+    },
+
+    {
+        eyebrow: 'a wish',
+        title: 'For your new year',
+        text: 'I hope this year brings you andha paisa, peaceful days, exciting adventures, good health, less kalesh and a smile that i love remains like a plaster on your face. I will be cheering for you my kuchu puchu.',
+        decoration: '⭐'
+    },
+
+    {
+        eyebrow: 'photo booth',
+        title: 'A little snapshot of us',
+        text: 'u are the best event planner i have ever known it was one f the best days i have ever had in my college life i wish i could re live it every day.',
+        photo: 'WhatsApp Image 2026-12-15 at 11.35.10 AM.jpeg',
+        decoration: '🎞'
+    },
+
+    {
+        eyebrow: 'promise',
+        title: 'One thing I hope you know',
+        text: 'for a long time i felt that i cannot be loved that i dont deserve to be loved i still do sometimes and feel really insecure about it and get angry or do stupid things thankyou for being patient with me on those days,and thankyou for loving this dumb ass even on the difficult days.',
+        decoration: '🌷'
+    },
+
+    {
+        eyebrow: 'the last little note',
+        title: 'If I could wish for one thing',
+        text: 'I would wish for you to stay with me always cause idk if i can stay without u in my life anymore .',
+        decoration: '💌'
+    },
+
+    {
+        type: 'back',
+        eyebrow: 'the end… and another beginning',
+        title: 'Happy Birthday, my favourite human',
+        text: 'Thank you for being you. Here is to more memories, more laughter, more little adventures and more birthdays together. I love you a more than it is healthy well i may call it obsession at this point be aware otterr!! and a very very very happy birthday. ♡',
+        decoration: '♡'
+    }
+
+];
+
+
+let index = 0; // 0 = closed front cover; 1+ = open-book left page index
+
+const left = document.getElementById('left');
+const right = document.getElementById('right');
+const spread = document.getElementById('spread');
+const counter = document.getElementById('counter');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+let isTurning = false;
+
+function pageMarkup(p, n, side) {
+    if (!p) return '';
+    let inner = '';
+
+    if (p.type === 'cover') {
+        inner = `
+            <div class="eyebrow">${p.eyebrow}</div>
+            <div class="cover-title">${p.title}</div>
+            <div class="cover-sub">${p.sub}</div>
+            <div class="big-heart">♡</div>
+        `;
+    } else {
+        inner = `
+            <div class="eyebrow">${p.eyebrow || ''}</div>
+            <h2>${p.title || ''}</h2>
+            ${p.text ? `<p>${p.text.replace(/\n/g, '<br>')}</p>` : ''}
+            ${p.photo ? `
+                <div class="photo-box">
+                    <img src="./${p.photo}" alt="Our memory" class="diary-photo">
+                </div>
+            ` : ''}
+            ${p.type === 'back' ? '<div class="big-heart">♡</div>' : ''}
+        `;
+    }
+
+    return `
+        <div class="page-content">${inner}</div>
+        <div class="sticker">${p.decoration || ''}</div>
+        <div class="page-no">${n}</div>
+    `;
+}
+
+function setPage(element, page, number, side) {
+    element.className = 'page ' + side +
+        (page && (page.type === 'cover' || page.type === 'back') ? ' cover' : '');
+    element.innerHTML = page ? pageMarkup(page, number, side) : '';
+    if (!page) element.classList.add('blank');
+}
+
+function render() {
+    if (index === 0) {
+        // Closed-book opening: front cover is a single right-hand leaf.
+        setPage(left, null, '', 'left');
+        setPage(right, pages[0], 1, 'right');
+        counter.textContent = 'Page 1 of 12';
+    } else {
+        const leftPage = pages[index];
+        const rightPage = pages[index + 1];
+        setPage(left, leftPage, index + 1, 'left');
+        setPage(right, rightPage, index + 2, 'right');
+        counter.textContent = rightPage
+            ? `Pages ${index + 1}–${index + 2} of 12`
+            : `Page ${index + 1} of 12`;
+    }
+
+    prev.disabled = index === 0 || isTurning;
+    next.disabled = index >= pages.length - 1 || isTurning;
+}
+
+function makeFlipFace(page, number, side, face) {
+    const wrapper = document.createElement('div');
+    wrapper.className = `flip-face ${face}`;
+    const pageElement = document.createElement('section');
+    pageElement.className = 'page ' + side +
+        (page && (page.type === 'cover' || page.type === 'back') ? ' cover' : '');
+    pageElement.innerHTML = pageMarkup(page, number, side);
+    wrapper.appendChild(pageElement);
+    return wrapper;
+}
+
+function finishAfterAnimation(sheet, newIndex) {
+    let finished = false;
+    const finish = () => {
+        if (finished) return;
+        finished = true;
+        index = newIndex;
+        sheet.remove();
+        isTurning = false;
+        render();
+    };
+    sheet.addEventListener('animationend', finish, { once: true });
+    sheet.addEventListener('animationcancel', finish, { once: true });
+}
+
+function turn(direction) {
+    if (isTurning) return;
+
+    // First turn: front cover swings left; its reverse is page 2.
+    if (direction === 1 && index === 0) {
+        isTurning = true;
+        prev.disabled = next.disabled = true;
+
+        setPage(right, pages[2], 3, 'right'); // page 3 is underneath the cover
+        const sheet = document.createElement('div');
+        sheet.className = 'flip-sheet next';
+        sheet.appendChild(makeFlipFace(pages[0], 1, 'right', 'front'));
+        sheet.appendChild(makeFlipFace(pages[1], 2, 'left', 'back'));
+        spread.appendChild(sheet);
+        finishAfterAnimation(sheet, 1);
+        return;
+    }
+
+    // Last page is a single leaf; otherwise turns advance/retreat by one spread.
+    const newIndex = index + direction * 2;
+    if (direction === 1 && index >= pages.length - 2) return;
+    if (direction === -1 && index === 1) {
+        // Turn page 2 back to the outside of the front cover.
+        isTurning = true;
+        prev.disabled = next.disabled = true;
+        setPage(left, null, '', 'left');
+
+        const sheet = document.createElement('div');
+        sheet.className = 'flip-sheet prev';
+        sheet.appendChild(makeFlipFace(pages[1], 2, 'left', 'front'));
+        sheet.appendChild(makeFlipFace(pages[0], 1, 'right', 'back'));
+        spread.appendChild(sheet);
+        finishAfterAnimation(sheet, 0);
+        return;
+    }
+    if (newIndex < 1 || newIndex >= pages.length) return;
+
+    isTurning = true;
+    prev.disabled = next.disabled = true;
+    const sheet = document.createElement('div');
+
+    if (direction === 1) {
+        // Right page turns left; its reverse is the next left page.
+        setPage(right, pages[newIndex + 1] || null, newIndex + 2, 'right');
+        sheet.className = 'flip-sheet next';
+        sheet.appendChild(makeFlipFace(pages[index + 1], index + 2, 'right', 'front'));
+        sheet.appendChild(makeFlipFace(pages[newIndex], newIndex + 1, 'left', 'back'));
+    } else {
+        // Left page turns right; its reverse is the previous right page.
+        setPage(left, pages[newIndex], newIndex + 1, 'left');
+        sheet.className = 'flip-sheet prev';
+        sheet.appendChild(makeFlipFace(pages[index], index + 1, 'left', 'front'));
+        sheet.appendChild(makeFlipFace(pages[newIndex + 1], newIndex + 2, 'right', 'back'));
+    }
+
+    spread.appendChild(sheet);
+    finishAfterAnimation(sheet, newIndex);
+}
+
+prev.addEventListener('click', () => turn(-1));
+next.addEventListener('click', () => turn(1));
+document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') turn(1);
+    if (e.key === 'ArrowLeft') turn(-1);
+});
+
+// Start with the closed front cover visible on the right.
+render();
+
+</script>
+
+</body>
+</html>
